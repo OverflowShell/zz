@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Portafolio de OverflowShell — Ciberseguridad, DevOps y administración de sistemas Linux. Proyectos desarrollados y en desarrollo, con enlaces a GitHub y a las webs en producción." />
+<link rel="icon" href="data:," />
+<title>Portafolio — OverflowShell | Ciberseguridad & DevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1120; --card:#111A2E;
+    --line:#22304A;
+    --text:#E6EDF7; --muted:#9FB0C6; --muted2:#64748B;
+    --accent:#2DD4BF; --accent-ink:#06201C;
+    --amber:#FBBF24;
+    --radius:14px;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:1rem}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);flex:0 0 auto}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:9px 11px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--text);background:var(--card)}
+  /* Hero */
+  .hero{padding:52px 0 8px}
+  .hero-role{color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:.85rem;font-weight:600;margin:0}
+  h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:14px 0 10px;font-weight:800}
+  .hero-name{font-size:1.02rem;color:var(--muted);margin:0}
+  .hero-name strong{color:var(--text)}
+  .placeholder{background:#1E293B;border:1px dashed #475569;color:#E2E8F0;border-radius:6px;padding:1px 7px;font-family:"JetBrains Mono",monospace;font-size:.86em;white-space:nowrap}
+  .hero-lead{max-width:680px;color:#CBD5E1;font-size:1.05rem;margin:16px 0 0}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:11px;padding:12px 18px;min-height:48px;font-size:.96rem;border:1px solid transparent;transition:.18s}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#5EEAD4}
+  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{flex:0 0 auto}
+  /* Sections */
+  section{padding:46px 0 4px}
+  h2{font-size:clamp(1.5rem,3.2vw,1.9rem);letter-spacing:-.02em;margin:0;line-height:1.2}
+  .sec-sub{color:var(--muted);margin:6px 0 20px;max-width:640px}
+  /* Projects */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .icon-box{width:42px;height:42px;border-radius:11px;background:#0B2530;color:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+  .badge{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .badge.live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+  .badge.soon{color:var(--amber);border-color:#713F12}
+  .card h3{margin:0;font-size:1.2rem;letter-spacing:-.01em;line-height:1.3}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .card p{margin:0;color:#B6C2D2;font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.73rem;color:#CBD5E1;background:#0B1220;border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+  .card-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+  .link-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0B1220}
+  .link-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .link-btn.solid{background:var(--text);color:#0B1120;border-color:var(--text)}
+  .link-btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .no-link{color:var(--muted2);font-size:.88rem;font-family:"JetBrains Mono",monospace;padding:10px 2px}
+  /* Otros */
+  .otros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;color:var(--muted);font-size:.95rem}
+  .otros a{color:var(--accent);font-weight:700;text-decoration:none}
+  .otros a:hover{text-decoration:underline}
+  /* Skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .skill-card h3{margin:0 0 12px;font-size:1.05rem}
+  .skill-list{display:flex;flex-wrap:wrap;gap:7px}
+  /* Formation / contact */
+  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel h3{margin:0 0 12px;font-size:1.12rem}
+  .panel ul{margin:0;padding-left:18px;color:#B6C2D2}
+  .panel li{margin:8px 0}
+  .panel p{color:#B6C2D2}
+  .panel h4{margin:20px 0 6px;font-size:1rem;border-top:1px solid var(--line);padding-top:16px}
+  .panel .comp-note{color:var(--muted);font-size:.9rem;margin:0 0 4px}
+  .course-list{list-style:none;padding:0;margin:0}
+  .course-list li{margin:12px 0}
+  .course-meta{color:var(--muted);font-size:.88rem}
+  .course-list a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+  .course-list a:hover{text-decoration:underline}
+  .cert-link{color:var(--accent);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+  .cert-link:hover{text-decoration:underline}
+  .contact-list{display:grid;gap:10px}
+  .contact-item{display:flex;gap:12px;align-items:flex-start;background:#0B1220;border:1px solid var(--line);border-radius:11px;padding:13px}
+  .contact-item svg{color:var(--accent);flex:0 0 auto;margin-top:2px}
+  .contact-item b{display:block;font-size:.92rem}
+  .contact-item span{color:var(--muted);font-size:.92rem;word-break:break-word}
+  .contact-item a{color:var(--accent);text-decoration:none;font-weight:600}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted2);font-size:.9rem}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--accent)}
+  @media (max-width:820px){
+    .grid,.skills,.two-col{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero{padding-top:36px}
+    section{padding-top:38px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Inicio del portafolio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </span>
+      <span>OverflowShell</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#desarrollo">En desarrollo</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero-role">Ciberseguridad · DevOps · Linux</p>
+      <h1>Mis proyectos, explicados de forma simple.</h1>
+      <p class="hero-name">Soy <strong>Christian Alonso Bellido Huashuayo</strong> — en GitHub como <strong>OverflowShell</strong> · Lima, Perú</p>
+      <p class="hero-lead">Estudiante de la Universidad Tecnológica del Perú (UTP). Administro mi propio servidor en Azure, construyo herramientas de seguridad en Python y mantengo webs en producción. Busco mi primer trabajo en tecnología.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/OverflowShell" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Ver mi GitHub
+        </a>
+        <a class="btn btn-ghost" href="#contacto">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Contacto
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTOS DESARROLLADOS -->
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Proyectos desarrollados</h2>
+      <p class="sec-sub">Proyectos terminados y publicados. Cada uno se puede ver en GitHub o en su web.</p>
+
+      <div class="grid">
+
+        <!-- 1 auditorautomatic -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <span class="badge live">Terminado</span>
+          </div>
+          <h3><a href="https://github.com/OverflowShell/auditorautomatic" target="_blank" rel="noopener">auditorautomatic</a></h3>
+          <p>Auditor de seguridad en Python que detecta archivos maliciosos de forma remota. Revisa equipos y señala los archivos sospechosos para poder actuar a tiempo.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Seguridad</span></div>
+          <div class="card-links">
+            <a class="link-btn" href="https://github.com/OverflowShell/auditorautomatic" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+        <!-- 2 servidoraud-homelab -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
+            <span class="badge live">En operación</span>
+          </div>
+          <h3><a href="https://github.com/OverflowShell/servidoraud-homelab" target="_blank" rel="noopener">servidoraud-homelab</a></h3>
+          <p>Mi servidor personal en Azure (Ubuntu 24.04), administrado y protegido por mí: SSH solo por clave, firewall UFW, Fail2ban, Nginx, Docker y monitoreo automático.</p>
+          <div class="tags"><span class="tag">Azure</span><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Bash</span></div>
+          <div class="card-links">
+            <a class="link-btn" href="https://github.com/OverflowShell/servidoraud-homelab" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+        <!-- 3 Evidencia de Ejercicio -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>
+            <span class="badge live">En producción</span>
+          </div>
+          <h3><a href="https://training-evidence-vert.vercel.app" target="_blank" rel="noopener">Evidencia de Ejercicio</a></h3>
+          <p>Web que publica estudios científicos sobre entrenamiento de fuerza e hipertrofia, con buscador y calculadoras. Tiene 85 estudios y se actualiza sola cada día.</p>
+          <div class="tags"><span class="tag">Astro</span><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">GitHub Actions</span></div>
+          <div class="card-links">
+            <a class="link-btn solid" href="https://training-evidence-vert.vercel.app" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg> Ver web</a>
+            <a class="link-btn" href="https://github.com/OverflowShell/training_evidence" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+        <!-- 4 Biomedicina -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-11 5 3 8 7 8 11a7 7 0 0 1-7 7"/><path d="M12 22v-8"/></svg></div>
+            <span class="badge live">Publicada</span>
+          </div>
+          <h3><a href="https://biomedicinevidence.vercel.app" target="_blank" rel="noopener">Biomedicina</a></h3>
+          <p>Web que recopila estudios científicos reales sobre plantas medicinales y salud natural, explicados de forma sencilla y con enlace directo a la publicación original en PubMed.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Python</span><span class="tag">PubMed</span></div>
+          <div class="card-links">
+            <a class="link-btn solid" href="https://biomedicinevidence.vercel.app" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg> Ver web</a>
+            <a class="link-btn" href="https://github.com/OverflowShell/biomedicinaevidencia" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+        <!-- 5 Terraform -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>
+            <span class="badge live">Terminado</span>
+          </div>
+          <h3><a href="https://github.com/OverflowShell/terraform-practice" target="_blank" rel="noopener">Terraform en Azure</a></h3>
+          <p>Infraestructura creada con código en Azure: 8 recursos aprovisionados y destruidos de forma controlada con el ciclo plan, apply y destroy.</p>
+          <div class="tags"><span class="tag">Terraform</span><span class="tag">Azure</span><span class="tag">IaC</span></div>
+          <div class="card-links">
+            <a class="link-btn" href="https://github.com/OverflowShell/terraform-practice" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+        <!-- 6 Windows Server lab -->
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <span class="badge live">Terminado</span>
+          </div>
+          <h3><a href="https://github.com/OverflowShell/windows_sysadminlabs" target="_blank" rel="noopener">Laboratorio Windows Server</a></h3>
+          <p>Laboratorio de administración Windows en Azure: controlador de dominio con Windows Server 2025 y cliente Windows 11. Active Directory, políticas de grupo (GPO), permisos SMB/NTFS, IIS, copias de seguridad y resolución de incidencias reales. Labs 1-5 publicados con guías y capturas de evidencia.</p>
+          <div class="tags"><span class="tag">Windows Server 2025</span><span class="tag">Active Directory</span><span class="tag">PowerShell</span><span class="tag">GPO</span><span class="tag">Azure</span></div>
+          <div class="card-links">
+            <a class="link-btn" href="https://github.com/OverflowShell/windows_sysadminlabs" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> GitHub</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="otros" style="margin-top:14px">
+        <span>También en GitHub:</span>
+        <a href="https://github.com/OverflowShell/fitnessmore" target="_blank" rel="noopener">fitnessmore</a>
+        <span>— aplicación web de fitness en TypeScript. El historial completo (27 repositorios) está en mi perfil.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN DESARROLLO -->
+  <section id="desarrollo">
+    <div class="wrap">
+      <h2>En desarrollo</h2>
+      <p class="sec-sub">Proyectos en los que estoy trabajando ahora.</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+            <span class="badge soon">Repo en publicación</span>
+          </div>
+          <h3>ssh-log-analyzer</h3>
+          <p>Herramienta en Python que analiza los registros de acceso SSH para detectar intentos de intrusión, con un panel web para ver los reportes. Ya corre en mi servidor.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Nginx</span></div>
+          <div class="card-links"><span class="no-link">Repositorio en proceso de publicación</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <span class="badge soon">Repo en publicación</span>
+          </div>
+          <h3>muse-security-auditor</h3>
+          <p>Auditor de seguridad de código con IA en dos pasos: uno busca posibles fallos y otro los revisa para confirmar cuáles son reales. Tiene un modo demo que funciona sin clave de API.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Seguridad de código</span><span class="tag">pytest</span></div>
+          <div class="card-links"><span class="no-link">Repositorio en proceso de publicación</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .42-8.98 6 6 0 0 0-11.7 1.62A4 4 0 0 0 7 19h10.5z"/></svg></div>
+            <span class="badge soon">En curso</span>
+          </div>
+          <h3>Laboratorios AWS</h3>
+          <p>Laboratorios prácticos en AWS: servidores EC2, almacenamiento S3, redes VPC y funciones Lambda, con control de costos de los créditos gratuitos.</p>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">Lambda</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="wrap">
+      <h2>Habilidades</h2>
+      <p class="sec-sub">Tecnologías que uso en los proyectos de arriba.</p>
+      <div class="skills">
+        <div class="skill-card">
+          <h3>Lenguajes y desarrollo</h3>
+          <div class="skill-list">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">pytest</span>
+            <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Astro</span>
+            <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Bash</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Sistemas y servidores</h3>
+          <div class="skill-list">
+            <span class="tag">Linux · Ubuntu</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">PowerShell</span><span class="tag">GPO</span><span class="tag">SSH</span><span class="tag">Nginx</span><span class="tag">UFW</span><span class="tag">Fail2ban</span><span class="tag">Docker</span><span class="tag">Cron</span><span class="tag">Backups</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Nube y DevOps</h3>
+          <div class="skill-list">
+            <span class="tag">Microsoft Azure</span><span class="tag">AWS</span><span class="tag">Git</span><span class="tag">GitHub Actions</span><span class="tag">CI / CD</span><span class="tag">Terraform</span><span class="tag">Vercel</span><span class="tag">Render</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Seguridad</h3>
+          <div class="skill-list">
+            <span class="tag">Endurecimiento de servidores</span><span class="tag">Análisis de logs</span><span class="tag">Bandit</span><span class="tag">pip-audit</span><span class="tag">gitleaks</span><span class="tag">Trivy</span><span class="tag">Gestión de secretos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN + CONTACTO -->
+  <section id="formacion">
+    <div class="wrap">
+      <h2>Formación y contacto</h2>
+      <p class="sec-sub">Mi objetivo: primer puesto junior en ciberseguridad, DevOps o administración de sistemas.</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Formación</h3>
+          <ul>
+            <li><strong>Universidad Tecnológica del Perú (UTP)</strong> — estudiante universitario.</li>
+            <li><strong>TOEIC Listening &amp; Reading (ETS, vía UTP)</strong> — certificado B1, 695/990 puntos (2026). · <a class="cert-link" href="https://etscertificate.engdis.com/certificate/91b5f0c9-ee81-47d8-8523-bc0775c78a8c" target="_blank" rel="noopener">Ver certificado</a></li>
+          </ul>
+          <h4>Formación complementaria</h4>
+          <p class="comp-note">Cursos completados con certificado de finalización verificable:</p>
+          <ul class="course-list">
+            <li><strong>The Complete Ethical Hacking Course</strong><br><span class="course-meta">Udemy · 19,5 h · 2020</span> · <a href="https://ude.my/UC-94b65613-9239-4402-abfd-ffe947770af4" target="_blank" rel="noopener">Ver certificado</a></li>
+            <li><strong>The Complete Python Hacking Course: Beginner to Advanced</strong><br><span class="course-meta">Udemy · 17,5 h · 2021</span> · <a href="https://ude.my/UC-e616d8fe-88ff-4a76-ba8b-8e7ccdb4f2de" target="_blank" rel="noopener">Ver certificado</a></li>
+            <li><strong>Linux Server Administration Made Easy with Hands-on Training</strong><br><span class="course-meta">Udemy · 4 h · 2020</span> · <a href="https://ude.my/UC-2862f811-ac2f-4fdf-b1a8-5b6ed4ac09ed" target="_blank" rel="noopener">Ver certificado</a></li>
+            <li><strong>Redes con Linux</strong><br><span class="course-meta">Udemy · 3,5 h · 2020</span> · <a href="https://ude.my/UC-920e9b2e-4c7e-4457-a668-68d314f3f368" target="_blank" rel="noopener">Ver certificado</a></li>
+            <li><strong>Hacking Corporativo: de cero a cien</strong><br><span class="course-meta">Udemy · 8 h · 2020</span> · <a href="https://ude.my/UC-c60bb7ba-c94d-4477-a540-ed38953c0691" target="_blank" rel="noopener">Ver certificado</a></li>
+            <li><strong>SQL: Creación de Bases de Datos</strong><br><span class="course-meta">Udemy · 2 h · 2021</span> · <a href="https://ude.my/UC-8fe76608-8f42-47fb-98a1-de91999de6a9" target="_blank" rel="noopener">Ver certificado</a></li>
+          </ul>
+        </div>
+
+        <div class="panel" id="contacto">
+          <h3>Contacto</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 1.695.435.39.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <div><b>GitHub</b><span><a href="https://github.com/OverflowShell" target="_blank" rel="noopener">github.com/OverflowShell</a></span></div>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <div><b>Correo</b><span><a href="mailto:alonso10.hrc@gmail.com">alonso10.hrc@gmail.com</a></span></div>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <div><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/christian-bellido-b9713a455/" target="_blank" rel="noopener">linkedin.com/in/christian-bellido-b9713a455</a></span></div>
+            </div>
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><b>Ubicación</b><span>Lima, Perú</span></div>
+            </div>
+          </div>
+          <p style="color:var(--muted);font-size:.9rem;margin:14px 0 0">Nombre completo: Christian Alonso Bellido Huashuayo · Inglés: B1 certificado (TOEIC L&amp;R 695/990)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 OverflowShell — Portafolio.</span>
+    <span><a href="https://github.com/OverflowShell" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://training-evidence-vert.vercel.app" target="_blank" rel="noopener">Evidencia de Ejercicio</a> &nbsp;·&nbsp; <a href="https://biomedicinevidence.vercel.app" target="_blank" rel="noopener">Biomedicina</a> &nbsp;·&nbsp; <a href="#inicio">Volver arriba</a></span>
+  </div>
+</footer>
+
+<script>
+  // Resalta la sección visible en la navegación (solo estado visual en memoria).
+  (function(){
+    var links = document.querySelectorAll('.nav-links a');
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    if(!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.style.color=''; });
+          var link = map[e.target.id];
+          if(link) link.style.color = 'var(--accent)';
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    ['proyectos','desarrollo','habilidades','formacion','contacto'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obs.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
